@@ -7,7 +7,7 @@
 
 	<properties>
 
-		<compiler-plugin.version>3.14.1</compiler-plugin.version>
+		<compiler-plugin.version>3.16.0</compiler-plugin.version>
 		<maven.compiler.release>21</maven.compiler.release>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
@@ -15,10 +15,10 @@
 		<quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
 		<skipITs>true</skipITs>
 		
-		<quarkus.platform.version>4.0.0</quarkus.platform.version>
+		<quarkus.platform.version>4.0.2.1</quarkus.platform.version>
 		
-		<surefire-plugin.version>3.5.4</surefire-plugin.version>
-		<version.ideahut>26.09.16</version.ideahut>
+		<surefire-plugin.version>3.5.6</surefire-plugin.version>
+		<version.ideahut>26.12.12</version.ideahut>
 
 		<version.apache-poi>5.5.0</version.apache-poi>
 		<version.commons-beanutils>1.11.0</version.commons-beanutils>
@@ -115,6 +115,10 @@
 		    <groupId>io.quarkus</groupId>
 		    <artifactId>quarkus-hibernate-validator</artifactId>
 		</dependency>
+		<dependency>
+    		<groupId>org.hibernate.orm</groupId>
+    		<artifactId>hibernate-core</artifactId>
+		</dependency>
 
 
 		<!-- HIKARI -->
@@ -161,20 +165,16 @@
 			<artifactId>quarkus-jackson</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>com.fasterxml.jackson.dataformat</groupId>
+			<groupId>tools.jackson.dataformat</groupId>
 			<artifactId>jackson-dataformat-xml</artifactId>
 		</dependency>
 		<dependency>
-		    <groupId>com.fasterxml.jackson.dataformat</groupId>
+		    <groupId>tools.jackson.dataformat</groupId>
 		    <artifactId>jackson-dataformat-yaml</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>com.fasterxml.jackson.core</groupId>
+			<groupId>tools.jackson.core</groupId>
 			<artifactId>jackson-databind</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>com.fasterxml.jackson.datatype</groupId>
-			<artifactId>jackson-datatype-jsr310</artifactId>
 		</dependency>
 
 
@@ -271,7 +271,6 @@
 		
 		
 		<!-- POI -->
-		<!--
 		<dependency>
 			<groupId>org.apache.poi</groupId>
 			<artifactId>poi</artifactId>
@@ -282,7 +281,6 @@
 			<artifactId>poi-ooxml</artifactId>
 			<version>${version.apache-poi}</version>
 		</dependency>
-		-->
 		
 		
 		<!-- BYTE BUDDY -->
@@ -444,12 +442,17 @@
                 <quarkus.package.jar.enabled>true</quarkus.package.jar.enabled>
                 <quarkus.package.type>native</quarkus.package.type>
                 <quarkus.native.enabled>true</quarkus.native.enabled>
-	            <quarkus.native.additional-build-args>
+                <quarkus.native.additional-build-args>
 					-Ob,
 					-march=compatibility,
-					-J-Xmx9g,
+					-J-XX:-UseParallelGC,
+					-J-XX:+UseG1GC,
+					-J-Xmx8g,
 					-R:MaxHeapSize=512m,
 	                -H:+ReportExceptionStackTraces,
+	                -H:+ReportUnsupportedElementsAtRuntime,
+	                -H:+SharedArenaSupport,
+	                --parallelism=4,
 	                --verbose,
 	                --no-fallback,
 	                --allow-incomplete-classpath,
@@ -458,13 +461,16 @@
 	                --initialize-at-run-time=net.ideahut.quarkus,
                     --initialize-at-build-time=net.ideahut.quarkus.admin,
                     --initialize-at-build-time=net.ideahut.quarkus.api,
+                    --initialize-at-build-time=net.ideahut.quarkus.entity,
                     --initialize-at-build-time=net.ideahut.quarkus.init,
+                    --initialize-at-build-time=net.ideahut.quarkus.invoker,
+                    --initialize-at-build-time=net.ideahut.quarkus.mapper,
                     --initialize-at-build-time=net.ideahut.quarkus.object,
+                    --initialize-at-build-time=net.ideahut.quarkus.rest,
                     --initialize-at-build-time=net.ideahut.quarkus.support,
-	                --initialize-at-build-time=com.fasterxml,
-                    --initialize-at-build-time=com.fasterxml.jackson.databind,
-                    --initialize-at-run-time=org.hibernate.type.format.jackson.Jackson3JsonFormatMapper,
-	                --initialize-at-run-time=io.jsonwebtoken,
+                    --initialize-at-build-time=tools.jackson,
+	                --initialize-at-build-time=tools.jackson.databind,
+                    --initialize-at-run-time=io.jsonwebtoken,
 	                --initialize-at-build-time=io.vertx.core,
                     --initialize-at-run-time=com.sun.jmx,
                     --initialize-at-build-time=com.sun.jmx.mbeanserver,
@@ -477,9 +483,11 @@
                     --initialize-at-run-time=org.jose4j,
                     --initialize-at-run-time=oracle.jdbc.driver.AbstractShardingConnection,
                     --initialize-at-run-time=org.hibernate.dialect.OracleOsonJacksonHelper$FactoryHolder,
+                    --initialize-at-run-time=org.hibernate.dialect.type.internal.OracleOsonJacksonHelper$FactoryHolder,
                     --initialize-at-run-time=org.hibernate.type.format.jakartajson.JakartaJsonIntegration,
                     --initialize-at-run-time=org.hibernate.dialect.OracleOsonJdbcType,
                     --initialize-at-run-time=org.hibernate.type.format.jakartajson,
+                    --initialize-at-run-time=org.hibernate.type.format.jackson.Jackson3JsonFormatMapper,
                     --initialize-at-run-time=org.hibernate.type.format.jackson.Jackson3XmlFormatMapper,
                     --initialize-at-run-time=java.rmi.server.ObjID,
 					--initialize-at-run-time=sun.rmi.transport.ObjectTable,
@@ -488,6 +496,7 @@
 					--initialize-at-run-time=sun.rmi.registry.RegistryImpl,
 					--initialize-at-run-time=sun.rmi.transport.DGCImpl,
 					--initialize-at-run-time=sun.rmi.transport.DGCClient,
+					--initialize-at-run-time=net.sf.jasperreports.engine.export.JRXlsExporter,
 	                --initialize-at-build-time=net.ideahut.quarkus.template,
                     --initialize-at-build-time=net.ideahut.quarkus.template.config.WebConfig$ResponseFilter_ClientProxy,
                     --initialize-at-build-time=net.ideahut.quarkus.template.config.WebConfig$RequestFilter_ClientProxy              
@@ -499,7 +508,7 @@
 				<!-- IDEAHUT PATCH -->
 				<dependency>
 		    		<groupId>net.ideahut</groupId>
-					<artifactId>Patch-Quarkus-4x</artifactId>
+					<artifactId>Patch-Quarkus-Native</artifactId>
 					<version>1.0.0</version>
 					<exclusions>
         				<exclusion>

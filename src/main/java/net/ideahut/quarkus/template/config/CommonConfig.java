@@ -1,7 +1,8 @@
 package net.ideahut.quarkus.template.config;
 
-import io.quarkus.arc.DefaultBean;
+import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Reserve;
 import net.ideahut.quarkus.collector.RequestInfoCollector;
 import net.ideahut.quarkus.collector.RequestInfoCollectorImpl;
 import net.ideahut.quarkus.definition.ForeignKeyDefinition;
@@ -27,12 +28,12 @@ import net.ideahut.quarkus.template.app.AppProperties;
 
 class CommonConfig {
 	
-	
 	/*
 	 * DATA MAPPER
 	 */
 	@ApplicationScoped
-	@DefaultBean
+	@Reserve
+	@Priority(0)
 	DataMapper dataMapper() {
 		DataMapper dataMapper = new DataMapperImpl();
 		FrameworkHelper.setDefaultDataMapper(dataMapper);
@@ -44,7 +45,8 @@ class CommonConfig {
 	 * BINARY SERIALIZER
 	 */
 	@ApplicationScoped
-	@DefaultBean
+	@Reserve
+	@Priority(0)
 	BinarySerializer binarySerializer(
 		AppProperties appProperties,
 		DataMapper dataMapper
@@ -83,7 +85,8 @@ class CommonConfig {
 	 * ENTITY TRX MANAGER
 	 */
 	@ApplicationScoped
-	@DefaultBean
+	@Reserve
+	@Priority(0)
 	EntityTrxManager entityTrxManager(
 		AppProperties appProperties
 	) {
@@ -127,7 +130,8 @@ class CommonConfig {
 	 * REQUEST INFO COLLECTOR
 	 */
 	@ApplicationScoped
-	@DefaultBean
+	@Reserve
+	@Priority(0)
 	RequestInfoCollector requestInfoCollector(
 		AppProperties appProperties,
 		DataMapper dataMapper

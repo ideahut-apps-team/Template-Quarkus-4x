@@ -114,3 +114,5 @@ nb-configuration.xml
 ##############################
 static/
 logs/
+/.apt_generated/
+/.apt_generated_tests/

@@ -7,10 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-
 import io.quarkus.redis.datasource.RedisDataSource;
 import jakarta.enterprise.context.ApplicationScoped;
 import net.ideahut.quarkus.bean.BeanConfigure;
@@ -33,6 +29,9 @@ import net.ideahut.quarkus.redis.RedisCommand;
 import net.ideahut.quarkus.redis.RedisParam;
 import net.ideahut.quarkus.template.app.AppConstant;
 import net.ideahut.quarkus.template.app.AppProperties;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 
 @ApplicationScoped
 class MessageServiceImpl implements MessageService, BeanReload, BeanConfigure {

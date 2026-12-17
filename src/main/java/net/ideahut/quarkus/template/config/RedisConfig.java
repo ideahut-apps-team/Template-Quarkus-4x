@@ -1,9 +1,10 @@
 package net.ideahut.quarkus.template.config;
 
-import io.quarkus.arc.DefaultBean;
 import io.quarkus.redis.datasource.RedisDataSource;
 import io.vertx.core.Vertx;
+import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Reserve;
 import jakarta.inject.Named;
 import net.ideahut.quarkus.definition.RedisDefinition;
 import net.ideahut.quarkus.redis.RedisHelper;
@@ -18,7 +19,8 @@ class RedisConfig {
 	
 	@ApplicationScoped
 	@Named(AppConstant.Bean.Redis.PRIMARY)
-	@DefaultBean
+	@Reserve
+	@Priority(0)
 	RedisDataSource primaryRedis(
 		AppProperties appProperties,
 		Vertx vertx

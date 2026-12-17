@@ -4,9 +4,10 @@ import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
-import io.quarkus.arc.DefaultBean;
 import io.quarkus.redis.datasource.RedisDataSource;
+import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Reserve;
 import jakarta.inject.Named;
 import lombok.extern.slf4j.Slf4j;
 import net.ideahut.quarkus.admin.AdminHandler;
@@ -45,7 +46,8 @@ class AdminConfig {
 	 * ADMIN HANDLER
 	 */
 	@ApplicationScoped
-	@DefaultBean
+	@Reserve
+	@Priority(0)
 	AdminHandler adminHandler(
 		AppProperties appProperties,
 		BinarySerializer binarySerializer,

@@ -1,7 +1,8 @@
 package net.ideahut.quarkus.template.config;
 
-import io.quarkus.arc.DefaultBean;
+import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Reserve;
 import jakarta.inject.Named;
 import net.ideahut.quarkus.definition.TaskDefinition;
 import net.ideahut.quarkus.task.TaskHandler;
@@ -18,7 +19,8 @@ class TaskConfig {
 	
 	@ApplicationScoped
 	@Named(AppConstant.Bean.Task.PRIMARY)
-	@DefaultBean
+	@Reserve
+	@Priority(0)
     TaskHandler primaryTask(
     	AppProperties appProperties		
     ) {

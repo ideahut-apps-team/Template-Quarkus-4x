@@ -12,7 +12,7 @@ api:
     debug: true
     
 web:
-    title: "Template-Quarkus-3x"
+    title: "Template-Quarkus-4x"
     #logo: "file:{user.dir}/extras/admin/logo.png"
     alwaysToIndex: true
     color:

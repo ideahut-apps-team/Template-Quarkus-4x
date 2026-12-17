@@ -2,8 +2,6 @@ package net.ideahut.quarkus.template.app;
 
 import java.util.Optional;
 
-import io.smallrye.config.ConfigMapping;
-import io.smallrye.config.ConfigMapping.NamingStrategy;
 import net.ideahut.quarkus.definition.AdminDefinition;
 import net.ideahut.quarkus.definition.AgroalDefinition;
 import net.ideahut.quarkus.definition.ApiDefinition;
@@ -29,7 +27,6 @@ import net.ideahut.quarkus.helper.ObjectHelper;
 /*
  * Class properties yang definisinya sama dengan application.yaml
  */
-@ConfigMapping(prefix = "config", namingStrategy = NamingStrategy.VERBATIM)
 public interface AppProperties {
 	
 	// Base URL untuk diakses public

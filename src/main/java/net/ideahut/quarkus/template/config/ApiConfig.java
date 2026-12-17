@@ -1,8 +1,9 @@
 package net.ideahut.quarkus.template.config;
 
-import io.quarkus.arc.DefaultBean;
 import io.quarkus.redis.datasource.RedisDataSource;
+import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Reserve;
 import jakarta.inject.Named;
 import net.ideahut.quarkus.api.ApiAccessInternal;
 import net.ideahut.quarkus.api.ApiHandler;
@@ -34,7 +35,8 @@ class ApiConfig {
 	 * API HANDLER (CRUD & REQUEST)
 	 */
 	@ApplicationScoped
-	@DefaultBean
+	@Reserve
+	@Priority(0)
 	ApiHandler apiHandler(
 		AppProperties appProperties,
 		EntityTrxManager entityTrxManager,
@@ -121,7 +123,8 @@ class ApiConfig {
 	 * API SERVICE
 	 */
 	@ApplicationScoped
-	@DefaultBean
+	@Reserve
+	@Priority(0)
 	ApiService apiService(
 		AppProperties appProperties,
 		BinarySerializer binarySerializer,

@@ -1,8 +1,5 @@
 package net.ideahut.quarkus.template.controller;
 
-
-import com.fasterxml.jackson.databind.JsonNode;
-
 import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
@@ -16,6 +13,7 @@ import net.ideahut.quarkus.object.ListString;
 import net.ideahut.quarkus.object.MapString;
 import net.ideahut.quarkus.object.SetString;
 import net.ideahut.quarkus.template.service.MessageService;
+import tools.jackson.databind.JsonNode;
 
 /*
  * API untuk mendapatkan message yang tersimpan di resource & database

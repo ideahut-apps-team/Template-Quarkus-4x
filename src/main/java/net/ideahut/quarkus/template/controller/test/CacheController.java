@@ -6,9 +6,6 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-
 import jakarta.inject.Inject;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.ws.rs.DELETE;
@@ -33,6 +30,8 @@ import net.ideahut.quarkus.object.Result;
 import net.ideahut.quarkus.task.TaskListExecutor;
 import net.ideahut.quarkus.template.app.AppProperties;
 import net.ideahut.quarkus.template.object.CacheData;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 
 /*
  * Contoh penggunaan CacheHandler

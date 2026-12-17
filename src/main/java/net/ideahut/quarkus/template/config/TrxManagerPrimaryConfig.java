@@ -1,7 +1,8 @@
 package net.ideahut.quarkus.template.config;
 
-import io.quarkus.arc.DefaultBean;
+import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Reserve;
 import jakarta.inject.Named;
 import jakarta.persistence.EntityManagerFactory;
 import net.ideahut.quarkus.entity.PlatformTransactionManager;
@@ -13,9 +14,10 @@ class TrxManagerPrimaryConfig {
 	
 	static final String PREFIX = "primary";
 	
-	@DefaultBean
 	@ApplicationScoped
 	@Named(PREFIX + "EntityManagerFactory")
+	@Reserve
+	@Priority(0)
 	EntityManagerFactory entityManagerFactory(
 		AppProperties appProperties
 	) {
@@ -30,9 +32,10 @@ class TrxManagerPrimaryConfig {
 		);
 	}
 	
-	@DefaultBean
 	@ApplicationScoped
 	@Named(PREFIX + "TransactionManager")
+	@Reserve
+	@Priority(0)
 	PlatformTransactionManager transactionManager(
 		@Named(PREFIX + "EntityManagerFactory")	
 		EntityManagerFactory entityManagerFactory	
