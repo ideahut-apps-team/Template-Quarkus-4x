@@ -1418,6 +1418,12 @@
       "parameterTypes" : [ "com.mysql.cj.conf.ConnectionUrlParser", "java.util.Properties" ]
     } ]
   }, {
+    "type" : "com.mysql.cj.exceptions.CJException",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ "java.lang.String" ]
+    } ]
+  }, {
     "type" : "com.mysql.cj.exceptions.WrongArgumentException",
     "methods" : [ {
       "name" : "<init>",
@@ -5395,13 +5401,13 @@
       "parameterTypes" : [ "io.quarkus.core.service.impl.ServiceNode" ]
     } ]
   }, {
-    "type" : "io.quarkus.runner.ApplicationImpl$lambda/0x00000300011d1800",
+    "type" : "io.quarkus.runner.ApplicationImpl$lambda/0x00000ffe011d1800",
     "methods" : [ {
       "name" : "<init>",
       "parameterTypes" : [ "io.quarkus.core.service.impl.ServiceGraph" ]
     } ]
   }, {
-    "type" : "io.quarkus.runner.ApplicationImpl$lambda/0x000003000159c000",
+    "type" : "io.quarkus.runner.ApplicationImpl$lambda/0x00000ffe0158c000",
     "methods" : [ {
       "name" : "<init>",
       "parameterTypes" : [ "io.quarkus.core.service.impl.ServiceGraph" ]
@@ -58537,6 +58543,12 @@
   }, {
     "type" : "org.hibernate.engine.jdbc.mutation.internal.StandardMutationExecutorService"
   }, {
+    "type" : "org.hibernate.engine.jdbc.spi.SQLExceptionLogging_$logger",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ "org.jboss.logging.Logger" ]
+    } ]
+  }, {
     "type" : "org.hibernate.engine.jdbc.spi.SqlStatementLogger"
   }, {
     "type" : "org.hibernate.engine.jndi.internal.JndiServiceImpl"
@@ -58565,8 +58577,6 @@
     } ]
   }, {
     "type" : "org.hibernate.engine.spi.EntityEntry"
-  }, {
-    "type" : "org.hibernate.engine.spi.InstanceIdentity"
   }, {
     "type" : "org.hibernate.engine.spi.Managed"
   }, {
