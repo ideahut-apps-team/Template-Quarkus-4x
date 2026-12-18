@@ -5395,13 +5395,13 @@
       "parameterTypes" : [ "io.quarkus.core.service.impl.ServiceNode" ]
     } ]
   }, {
-    "type" : "io.quarkus.runner.ApplicationImpl$lambda/0x000000ff011f1800",
+    "type" : "io.quarkus.runner.ApplicationImpl$lambda/0x00000300011d1800",
     "methods" : [ {
       "name" : "<init>",
       "parameterTypes" : [ "io.quarkus.core.service.impl.ServiceGraph" ]
     } ]
   }, {
-    "type" : "io.quarkus.runner.ApplicationImpl$lambda/0x000000ff0158c000",
+    "type" : "io.quarkus.runner.ApplicationImpl$lambda/0x000003000159c000",
     "methods" : [ {
       "name" : "<init>",
       "parameterTypes" : [ "io.quarkus.core.service.impl.ServiceGraph" ]
@@ -29397,7 +29397,7 @@
     }, {
       "name" : "entityClass"
     }, {
-      "name" : "entityCreators"
+      "name" : "entityCreator"
     }, {
       "name" : "idInfo"
     }, {
@@ -29558,40 +29558,37 @@
       "name" : "isUniqueField",
       "parameterTypes" : [ "java.lang.String" ]
     }, {
-      "name" : "lambda$check$3",
+      "name" : "lambda$check$2",
       "parameterTypes" : [ "java.lang.Object" ]
     }, {
-      "name" : "lambda$delete$8",
+      "name" : "lambda$delete$7",
       "parameterTypes" : [ "java.lang.Object", "org.hibernate.Session" ]
     }, {
-      "name" : "lambda$get$4",
+      "name" : "lambda$get$3",
       "parameterTypes" : [ "java.lang.Object", "org.hibernate.Session" ]
     }, {
-      "name" : "lambda$getEntityCreator$2",
-      "parameterTypes" : [ "java.lang.ClassLoader" ]
-    }, {
-      "name" : "lambda$getEntityInfo$15",
+      "name" : "lambda$getEntityInfo$14",
       "parameterTypes" : [ "net.ideahut.quarkus.entity.TrxManagerInfo", "java.lang.Class" ]
     }, {
       "name" : "lambda$getForeignKey$10",
       "parameterTypes" : [ ]
     }, {
       "name" : "lambda$getForeignKey$11",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "lambda$getForeignKey$12",
       "parameterTypes" : [ "java.lang.Class" ]
     }, {
-      "name" : "lambda$getForeignKey$13",
+      "name" : "lambda$getForeignKey$12",
       "parameterTypes" : [ "net.ideahut.quarkus.annotation.ForeignKeyJoin" ]
     }, {
-      "name" : "lambda$getForeignKey$14",
+      "name" : "lambda$getForeignKey$13",
       "parameterTypes" : [ "net.ideahut.quarkus.annotation.ForeignKeyJoin", "java.lang.Class" ]
+    }, {
+      "name" : "lambda$getForeignKey$8",
+      "parameterTypes" : [ ]
     }, {
       "name" : "lambda$getForeignKey$9",
       "parameterTypes" : [ ]
     }, {
-      "name" : "lambda$insert$5",
+      "name" : "lambda$insert$4",
       "parameterTypes" : [ "java.lang.Object", "org.hibernate.Session" ]
     }, {
       "name" : "lambda$new$0",
@@ -29600,10 +29597,10 @@
       "name" : "lambda$new$1",
       "parameterTypes" : [ ]
     }, {
-      "name" : "lambda$save$7",
+      "name" : "lambda$save$6",
       "parameterTypes" : [ "java.lang.Object", "org.hibernate.Session" ]
     }, {
-      "name" : "lambda$update$6",
+      "name" : "lambda$update$5",
       "parameterTypes" : [ "java.lang.Object", "org.hibernate.Session" ]
     }, {
       "name" : "loadLazy",
@@ -30265,11 +30262,11 @@
     }, {
       "name" : "converter"
     }, {
-      "name" : "entityCreators"
+      "name" : "entityCreator"
     }, {
       "name" : "entityInfo"
     }, {
-      "name" : "fieldAccessors"
+      "name" : "fieldAccessor"
     }, {
       "name" : "hasEntityCreator"
     }, {
@@ -30397,12 +30394,6 @@
     }, {
       "name" : "joinFieldName",
       "parameterTypes" : [ "java.lang.String[]" ]
-    }, {
-      "name" : "lambda$createEntity$1",
-      "parameterTypes" : [ "java.lang.ClassLoader" ]
-    }, {
-      "name" : "lambda$getFieldAccessor$0",
-      "parameterTypes" : [ "java.lang.ClassLoader" ]
     }, {
       "name" : "prepareAttributeOverrides",
       "parameterTypes" : [ "net.ideahut.quarkus.entity.EntityInfo" ]
